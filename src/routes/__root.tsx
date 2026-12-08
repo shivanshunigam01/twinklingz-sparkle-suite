@@ -136,7 +136,7 @@ function RootComponent() {
   useEffect(() => {
     if (isAdmin) return;
     void queryClient.prefetchQuery({
-      queryKey: ["public", "products", "black-friday-30"],
+      queryKey: ["public", "products", "v5"],
       queryFn: fetchPublicProducts,
       staleTime: 5 * 60_000,
     });

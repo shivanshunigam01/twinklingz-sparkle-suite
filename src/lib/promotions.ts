@@ -2,7 +2,7 @@ import type { Product } from "@/lib/catalog";
 
 /** Keep in sync with backend `src/lib/promotions.js` when present. */
 export const SITE_SALE = {
-  active: true,
+  active: false,
   percentOff: 30,
   code: "BLACKFRIDAY30",
   label: "Black Friday Sale",
@@ -10,7 +10,7 @@ export const SITE_SALE = {
 } as const;
 
 export const SITE_ANNOUNCEMENT_BAR =
-  "✦ BLACK FRIDAY — FLAT 30% OFF ON ALL ORDERS ✦ Secure Online Payments ✦";
+  "✦ Free Shipping on Selected Orders | Secure Online Payments ✦";
 
 /** Apply sitewide promo from list/MRP (static catalog or API rows with mrp + price). */
 export function applySitePricing(product: Product): Product {

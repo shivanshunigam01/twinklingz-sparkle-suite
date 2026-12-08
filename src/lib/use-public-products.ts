@@ -88,7 +88,7 @@ export function usePublicProducts() {
   const placeholder = cached ?? (prefersRemoteApi ? undefined : staticProducts);
 
   return useQuery({
-    queryKey: ["public", "products", "black-friday-30"],
+    queryKey: ["public", "products", "v5"],
     queryFn: fetchPublicProducts,
     placeholderData: placeholder,
     staleTime: 5 * 60_000,
