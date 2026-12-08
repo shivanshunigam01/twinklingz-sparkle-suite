@@ -6,7 +6,6 @@ export const STOREFRONT_CATEGORIES = [
   "Earrings",
   "Bracelets",
   "Rings",
-  "Jewellery Sets",
   "Traditional Wear",
 ] as const;
 
