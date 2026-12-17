@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LazyImage } from "@/components/ui/lazy-image";
-import { SITE_SALE } from "@/lib/promotions";
+import { siteSaleFromPercent } from "@/lib/promotions";
 import { useSiteSettings } from "@/lib/use-site-settings";
 
 function OfferBannerLink({
@@ -46,14 +46,15 @@ function apiOfferBannerUrl(raw: string | undefined): string {
 /** Promo strip below the hero — URLs from GET /settings (Cloudinary via API). */
 export function PromoOfferSection() {
   const { data: settings } = useSiteSettings();
+  const sale = siteSaleFromPercent(Number(settings?.siteDiscountPercent) || 0);
   const desktopSrc = apiOfferBannerUrl(settings?.offerBannerImage);
   const mobileSrc = apiOfferBannerUrl(settings?.offerBannerImageMobile);
 
-  if (!SITE_SALE.active) return null;
+  if (!sale.active) return null;
   if (!desktopSrc && !mobileSrc) return null;
 
-  const alt = `Twinklingz ${SITE_SALE.shortLabel} on all orders — shop jewellery`;
-  const aria = `${SITE_SALE.label} — ${SITE_SALE.shortLabel}`;
+  const alt = `Twinklingz ${sale.shortLabel} on all orders — shop jewellery`;
+  const aria = `${sale.label} — ${sale.shortLabel}`;
 
   return (
     <>

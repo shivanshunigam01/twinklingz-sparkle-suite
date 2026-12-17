@@ -25,6 +25,7 @@ const fallback: PublicSiteSettings = {
   offerBannerImageMobile: "",
   heroVideoDesktop: "",
   heroVideoMobile: "",
+  siteDiscountPercent: 0,
 };
 
 export async function fetchPublicSiteSettings(): Promise<PublicSiteSettings> {

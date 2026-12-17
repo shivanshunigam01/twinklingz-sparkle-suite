@@ -1,10 +1,10 @@
 import { formatPrice } from "@/lib/catalog";
 import type { Product } from "@/lib/catalog";
 import {
-  SITE_SALE,
   getOfferPrice,
   getOriginalListPrice,
   hasPromoDiscount,
+  promoPercentOff,
   promoSavings,
 } from "@/lib/promotions";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,8 @@ export function ProductPrice({
   const offer = getOfferPrice(product);
   const original = getOriginalListPrice(product);
   const savings = promoSavings(product);
+  const percentOff = promoPercentOff(product);
+  const shortLabel = percentOff > 0 ? `FLAT ${percentOff}% OFF` : "";
 
   const offerClass =
     size === "lg"
@@ -55,9 +57,11 @@ export function ProductPrice({
       <div className={cn("flex flex-wrap items-center gap-x-1.5 gap-y-1", className)}>
         <span className={cn(mrpClass, "line-through decoration-2")}>{formatPrice(original)}</span>
         <strong className={offerClass}>{formatPrice(offer)}</strong>
-        <span className="rounded-sm bg-emerald-600/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
-          {SITE_SALE.shortLabel}
-        </span>
+        {shortLabel ? (
+          <span className="rounded-sm bg-emerald-600/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+            {shortLabel}
+          </span>
+        ) : null}
       </div>
     );
   }
@@ -73,7 +77,8 @@ export function ProductPrice({
         <strong className={offerClass}>{formatPrice(offer)}</strong>
       </div>
       <p className="text-xs font-medium text-emerald-800">
-        You save {formatPrice(savings)} ({SITE_SALE.percentOff}% off)
+        You save {formatPrice(savings)}
+        {percentOff > 0 ? ` (${percentOff}% off)` : ""}
       </p>
     </div>
   );

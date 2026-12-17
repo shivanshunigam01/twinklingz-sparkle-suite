@@ -31,6 +31,7 @@ import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
+import { Route as AdminDiscountRouteImport } from './routes/admin/discount'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminManageReviewsRouteImport } from './routes/admin/manage-reviews'
 import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
@@ -156,6 +157,11 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminDiscountRoute = AdminDiscountRouteImport.update({
+  id: '/discount',
+  path: '/discount',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/discount': typeof AdminDiscountRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/manage-reviews': typeof AdminManageReviewsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -285,6 +292,7 @@ export interface FileRoutesByTo {
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/discount': typeof AdminDiscountRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/manage-reviews': typeof AdminManageReviewsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
   '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/discount': typeof AdminDiscountRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/manage-reviews': typeof AdminManageReviewsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/track-order'
     | '/wishlist'
     | '/admin/dashboard'
+    | '/admin/discount'
     | '/admin/login'
     | '/admin/manage-reviews'
     | '/admin/orders'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/track-order'
     | '/wishlist'
     | '/admin/dashboard'
+    | '/admin/discount'
     | '/admin/login'
     | '/admin/manage-reviews'
     | '/admin/orders'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/track-order'
     | '/wishlist'
     | '/admin/dashboard'
+    | '/admin/discount'
     | '/admin/login'
     | '/admin/manage-reviews'
     | '/admin/orders'
@@ -633,6 +645,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashboardRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/discount': {
+      id: '/admin/discount'
+      path: '/discount'
+      fullPath: '/admin/discount'
+      preLoaderRoute: typeof AdminDiscountRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -752,6 +771,7 @@ const AdminProductsRouteWithChildren = AdminProductsRoute._addFileChildren(
 
 interface AdminRouteRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminDiscountRoute: typeof AdminDiscountRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminManageReviewsRoute: typeof AdminManageReviewsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
@@ -765,6 +785,7 @@ interface AdminRouteRouteChildren {
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
+  AdminDiscountRoute: AdminDiscountRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminManageReviewsRoute: AdminManageReviewsRoute,
   AdminOrdersRoute: AdminOrdersRoute,

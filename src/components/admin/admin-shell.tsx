@@ -10,6 +10,7 @@ import {
   ExternalLink,
   MessageSquareQuote,
   ListChecks,
+  Percent,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { clearAdminToken } from "@/lib/admin-auth";
@@ -19,6 +20,7 @@ const nav = [
   { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/reports", label: "Reports", icon: BarChart3 },
   { to: "/admin/products", label: "Products", icon: Package },
+  { to: "/admin/discount", label: "Discount", icon: Percent },
   { to: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { to: "/admin/reviews", label: "Review queue", icon: MessageSquareQuote },
   { to: "/admin/manage-reviews", label: "Manage reviews", icon: ListChecks },

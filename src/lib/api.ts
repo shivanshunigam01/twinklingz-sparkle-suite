@@ -111,6 +111,8 @@ export type PublicSiteSettings = {
   offerBannerImageMobile?: string;
   heroVideoDesktop?: string;
   heroVideoMobile?: string;
+  /** Site-wide discount % (0 = off). Applied to all products on the storefront. */
+  siteDiscountPercent?: number;
 };
 
 export type ProductReview = {

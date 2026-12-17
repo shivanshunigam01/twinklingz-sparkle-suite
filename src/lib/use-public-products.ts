@@ -10,6 +10,7 @@ import {
   productMatchesCategorySlug,
 } from "@/lib/product-categories";
 import { applySitePricing, applySitePricingList } from "@/lib/promotions";
+import { fetchPublicSiteSettings } from "@/lib/use-site-settings";
 
 export { categoriesFromProducts, categoryToSlug, productMatchesCategorySlug };
 
@@ -44,11 +45,21 @@ function normalizeCatalogKey(slug: string, sku?: string) {
   return base.replace(/^style-/, "");
 }
 
-function mergeCatalog(apiList: ApiProduct[]): Product[] {
+async function siteDiscountPercent(): Promise<number> {
+  try {
+    const settings = await fetchPublicSiteSettings();
+    return Number(settings.siteDiscountPercent) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function mergeCatalog(apiList: ApiProduct[], percentOff = 0): Product[] {
   const fromApi = apiList.map(mapApiProduct).filter((p) => p.images.length > 0 || p.image);
-  if (fromApi.length > 0) return applySitePricingList(fromApi);
+  // API already applies site discount into price/mrp; percentOff only for static fallback.
+  if (fromApi.length > 0) return applySitePricingList(fromApi, 0);
   if (prefersRemoteApi) return [];
-  return applySitePricingList(staticProducts);
+  return applySitePricingList(staticProducts, percentOff);
 }
 
 export type ProductSort = "featured" | "new" | "low" | "high" | "best";
@@ -79,7 +90,8 @@ export async function fetchPublicProducts(): Promise<Product[]> {
     const cached = readCatalogCache();
     if (cached?.length) return cached;
     if (prefersRemoteApi) return [];
-    return applySitePricingList(staticProducts);
+    const percentOff = await siteDiscountPercent();
+    return applySitePricingList(staticProducts, percentOff);
   }
 }
 
@@ -102,14 +114,14 @@ export async function fetchProductBySlug(slug: string): Promise<Product | undefi
   const normalized = normalizeCatalogKey(slug);
   try {
     const res = await apiFetch<{ product: ApiProduct }>(`/products/${encodeURIComponent(slug)}`);
-    return applySitePricing(mapApiProduct(res.product));
+    return applySitePricing(mapApiProduct(res.product), 0);
   } catch {
     try {
       if (slug !== normalized) {
         const res = await apiFetch<{ product: ApiProduct }>(
           `/products/${encodeURIComponent(normalized)}`,
         );
-        return applySitePricing(mapApiProduct(res.product));
+        return applySitePricing(mapApiProduct(res.product), 0);
       }
     } catch {
       /* fall through to static catalog */
@@ -118,7 +130,9 @@ export async function fetchProductBySlug(slug: string): Promise<Product | undefi
       const found = staticProducts.find(
         (p) => p.slug === slug || normalizeCatalogKey(p.slug, p.sku) === normalized,
       );
-      return found ? applySitePricing(found) : undefined;
+      if (!found) return undefined;
+      const percentOff = await siteDiscountPercent();
+      return applySitePricing(found, percentOff);
     }
     return undefined;
   }
