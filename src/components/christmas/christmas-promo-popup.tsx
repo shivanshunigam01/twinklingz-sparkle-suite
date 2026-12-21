@@ -17,6 +17,7 @@ import {
 } from "@/lib/christmas-promo.storage";
 
 export function ChristmasPromoPopup() {
+  if (!CHRISTMAS_PROMO_CONFIG.showPromoPopup) return null;
   const active = isChristmasPromoUiActive();
   const [open, setOpen] = useState(false);
   const shownRef = useRef(false);

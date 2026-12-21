@@ -18,7 +18,6 @@ import { CustomerAuthProvider } from "@/components/customer-auth-provider";
 import { fetchPublicProducts } from "@/lib/use-public-products";
 import { fetchPublicSiteSettings } from "@/lib/use-site-settings";
 import { ChristmasCampaignLayer } from "@/components/christmas-campaign-layer";
-import { ChristmasPromoPopup } from "@/components/christmas/christmas-promo-popup";
 import { ChristmasTheme } from "@/components/christmas/christmas-theme";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -156,7 +155,6 @@ function RootComponent() {
         <StoreProvider>
           {!isAdmin && <ChristmasTheme />}
           {!isAdmin && <ChristmasCampaignLayer />}
-          {!isAdmin && <ChristmasPromoPopup />}
           {!isAdmin && <SiteHeader />}
           <Outlet />
           {!isAdmin && <SiteFooter />}

@@ -35,6 +35,9 @@ export const CHRISTMAS_PROMO_CONFIG = {
   elfVideoSrc: "/videos/christmas-elf.mp4",
   elfPosterSrc: "/images/christmas-elf-poster.jpg",
 
+  /** Set true and mount `ChristmasPromoPopup` in `__root.tsx` to re-enable. */
+  showPromoPopup: false,
+
   popupDelayMs: 5000,
   popupDismissDays: 7,
 
