@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { siteSaleFromPercent } from "@/lib/promotions";
 import { useSiteSettings } from "@/lib/use-site-settings";
@@ -43,6 +45,37 @@ function apiOfferBannerUrl(raw: string | undefined): string {
   return raw?.trim() ?? "";
 }
 
+function ChristmasOfferFallback({ sale }: { sale: ReturnType<typeof siteSaleFromPercent> }) {
+  return (
+    <section
+      className="christmas-offer-banner relative overflow-hidden border-y border-champagne/40 px-5 py-10 lg:px-10 lg:py-12"
+      aria-label={`${sale.label} — ${sale.shortLabel}`}
+    >
+      <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>
+        <span className="absolute -left-8 top-4 font-script text-6xl text-champagne/30 sm:text-8xl">✦</span>
+        <span className="absolute bottom-2 right-6 font-script text-5xl text-champagne/25 sm:text-7xl">✦</span>
+      </div>
+      <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center text-primary-foreground">
+        <p className="text-[10px] font-semibold tracking-[0.28em] text-champagne sm:text-xs">CHRISTMAS AT TWINKLINGZ</p>
+        <h2 className="mt-3 font-display text-3xl leading-tight sm:text-5xl">{sale.shortLabel} on all orders</h2>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
+          Unwrap extra sparkle on every piece — your festive discount is applied automatically at checkout. No code
+          needed.
+        </p>
+        <Button
+          asChild
+          size="lg"
+          className="mt-8 bg-champagne text-primary hover:bg-champagne/90"
+        >
+          <Link to="/shop">
+            SHOP THE SALE <ArrowRight className="size-4" />
+          </Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 /** Promo strip below the hero — URLs from GET /settings (Cloudinary via API). */
 export function PromoOfferSection() {
   const { data: settings } = useSiteSettings();
@@ -51,7 +84,7 @@ export function PromoOfferSection() {
   const mobileSrc = apiOfferBannerUrl(settings?.offerBannerImageMobile);
 
   if (!sale.active) return null;
-  if (!desktopSrc && !mobileSrc) return null;
+  if (!desktopSrc && !mobileSrc) return <ChristmasOfferFallback sale={sale} />;
 
   const alt = `Twinklingz ${sale.shortLabel} on all orders — shop jewellery`;
   const aria = `${sale.label} — ${sale.shortLabel}`;

@@ -8,7 +8,10 @@ import { useStore } from "@/components/store-provider";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { formatPrice } from "@/lib/catalog";
 import { ProductPrice } from "@/components/product-price";
-import { ANNOUNCEMENT_BAR } from "@/lib/cms-settings";
+import { ChristmasAnnouncementBar } from "@/components/christmas/christmas-announcement-bar";
+import { ChristmasCartPromoLine } from "@/components/christmas/christmas-cart-promo-line";
+import { SiteAnnouncementBar } from "@/components/site-announcement-bar";
+import { isChristmasPromoUiActive } from "@/lib/christmas-promo.utils";
 import { usePublicProducts } from "@/lib/use-public-products";
 import { useCustomerAuth } from "@/components/customer-auth-provider";
 import { storefrontNav, type StorefrontNavItem } from "@/lib/storefront-nav";
@@ -76,11 +79,9 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-50 bg-primary py-2 text-center text-[10px] tracking-[0.16em] text-primary-foreground sm:text-xs">
-        {ANNOUNCEMENT_BAR}
-      </div>
+      {isChristmasPromoUiActive() ? <ChristmasAnnouncementBar /> : <SiteAnnouncementBar />}
       <header
-        className={`fixed inset-x-0 top-8 z-40 transition-all duration-500 ${hero ? "border-transparent bg-transparent text-primary-foreground" : "border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur"}`}
+        className={`fixed inset-x-0 top-[var(--twinklingz-promo-bar-height,0px)] z-40 transition-all duration-500 ${hero ? "border-transparent bg-transparent text-primary-foreground" : "border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur"}`}
       >
         <div className="mx-auto flex h-[70px] max-w-[1500px] items-center justify-between px-4 lg:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMenu(true)} aria-label="Open menu">
@@ -243,6 +244,7 @@ export function SiteHeader() {
           </div>
           {cart.length > 0 && (
             <div className="border-t border-border pt-5">
+              <ChristmasCartPromoLine className="mb-4" />
               <div className="mb-4 flex justify-between font-semibold">
                 <span>Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>

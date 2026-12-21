@@ -7,6 +7,7 @@ import { HERO_VIDEO_DESKTOP_SRC, HERO_VIDEO_MOBILE_SRC } from "@/lib/cms-setting
 import { media } from "@/lib/catalog";
 import { optimizeImageUrl } from "@/lib/cloudinary-url";
 import { cloudinaryVideoMp4Url, cloudinaryVideoPosterUrl } from "@/lib/cloudinary-video-poster";
+import { isChristmasPromoUiActive, promoHeadlineBadge } from "@/lib/christmas-promo.utils";
 import { useSiteSettings } from "@/lib/use-site-settings";
 
 const DESKTOP_HERO_POSTER = "/hero-fashion-film-desktop-poster.jpg";
@@ -35,8 +36,8 @@ export function CinematicHero() {
   const [videoSrcOverride, setVideoSrcOverride] = useState<string | null>(null);
   const { data: siteSettings } = useSiteSettings();
 
-  const apiDesktop = siteSettings.heroVideoDesktop ?? "";
-  const apiMobile = siteSettings.heroVideoMobile ?? "";
+  const apiDesktop = siteSettings?.heroVideoDesktop ?? "";
+  const apiMobile = siteSettings?.heroVideoMobile ?? "";
 
   const resolvedVideoSrc = useMemo(
     () => pickHeroVideoSrc(viewport, apiDesktop, apiMobile),
@@ -72,6 +73,8 @@ export function CinematicHero() {
     setVideoSrcOverride(null);
   }, [resolvedVideoSrc]);
 
+  const xmas = isChristmasPromoUiActive();
+
   function handleVideoError() {
     if (!fallbackTriedRef.current && videoSrc !== localFallback) {
       fallbackTriedRef.current = true;
@@ -104,9 +107,20 @@ export function CinematicHero() {
         )}
 
         <div className="absolute inset-0 z-[1] bg-hero-shade" />
+        {xmas ? (
+          <>
+            <div className="xmas-hero-warm-overlay absolute inset-0 z-[1]" aria-hidden />
+            <div className="xmas-hero-bokeh absolute inset-0 z-[1]" aria-hidden />
+          </>
+        ) : null}
 
         <div className="absolute inset-0 z-[2] flex items-center justify-center px-5 text-center text-primary-foreground">
           <div className="max-w-4xl">
+            {xmas ? (
+              <p className="xmas-foil-badge mb-5 inline-block px-5 py-2 text-[10px] font-semibold tracking-[0.22em] sm:text-xs">
+                {promoHeadlineBadge()}
+              </p>
+            ) : null}
             <p className="font-display text-5xl sm:text-7xl lg:text-8xl">TWINKLINGZ</p>
             <p className="mt-4 font-display text-2xl leading-snug sm:text-4xl">
               Jewellery made for your moments.
@@ -115,15 +129,27 @@ export function CinematicHero() {
             <p className="mx-auto mt-5 max-w-lg text-sm tracking-[0.18em] text-primary-foreground/90 sm:text-base">
               Because every sparkle tells a story.
             </p>
-            <Button
-              asChild
-              size="lg"
-              className="mt-8 bg-primary-foreground text-primary hover:bg-champagne"
-            >
-              <Link to="/shop">
-                EXPLORE THE COLLECTION <ArrowRight />
-              </Link>
-            </Button>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                className="min-h-11 bg-primary-foreground text-primary hover:bg-champagne"
+              >
+                <Link to="/shop">
+                  EXPLORE THE COLLECTION <ArrowRight />
+                </Link>
+              </Button>
+              {xmas ? (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="min-h-11 border-[var(--xmas-gold)] bg-transparent text-[var(--xmas-cream)] hover:bg-white/10"
+                >
+                  <Link to="/shop">Shop Christmas Gifts</Link>
+                </Button>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

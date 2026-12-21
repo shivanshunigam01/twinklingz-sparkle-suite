@@ -16,6 +16,7 @@ import { categoryToSlug, usePublicProducts } from "@/lib/use-public-products";
 import { SectionHeading } from "@/components/home/section-heading";
 import { useStore } from "@/components/store-provider";
 import { apiFetch } from "@/lib/api";
+import { isChristmasPromoUiActive } from "@/lib/christmas-promo.utils";
 import { toast } from "sonner";
 
 export function CategorySection() {
@@ -330,6 +331,7 @@ export function SocialSection() {
 }
 
 export function NewsletterSection() {
+  const xmas = isChristmasPromoUiActive();
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -351,14 +353,24 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="bg-primary px-5 py-20 text-center text-primary-foreground">
-      <p className="font-script text-2xl text-champagne">An invitation to sparkle</p>
+    <section
+      className={
+        xmas
+          ? "xmas-newsletter px-5 py-20 text-center text-[var(--xmas-cream)]"
+          : "bg-primary px-5 py-20 text-center text-primary-foreground"
+      }
+    >
+      <p className={`font-script text-2xl ${xmas ? "text-[var(--xmas-gold)]" : "text-champagne"}`}>
+        {xmas ? "Season’s sparkle, delivered to you" : "An invitation to sparkle"}
+      </p>
       <h2 className="mt-3 font-display text-5xl">Join the Twinklingz Circle</h2>
-      <p className="mx-auto mt-4 max-w-xl text-primary-foreground/70">
-        Be the first to discover new drops and exclusive collections.
+      <p className="mx-auto mt-4 max-w-xl opacity-80">
+        {xmas
+          ? "Join for Christmas offers and first access to festive drops."
+          : "Be the first to discover new drops and exclusive collections."}
       </p>
       <form
-        className="mx-auto mt-8 flex max-w-xl border-b border-primary-foreground/50"
+        className={`mx-auto mt-8 flex max-w-xl border-b ${xmas ? "border-[var(--xmas-gold)]/50" : "border-primary-foreground/50"}`}
         onSubmit={onSubmit}
       >
         <input
@@ -367,10 +379,15 @@ export function NewsletterSection() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email address"
-          className="w-full bg-transparent px-2 py-4 outline-none placeholder:text-primary-foreground/50"
+          className="w-full bg-transparent px-2 py-4 outline-none placeholder:opacity-50"
         />
-        <Button type="submit" variant="ghost" className="text-primary-foreground" disabled={sending}>
-          {sending ? "…" : "JOIN NOW"} <ArrowRight />
+        <Button
+          type="submit"
+          variant={xmas ? "default" : "ghost"}
+          className={xmas ? "xmas-gold-button min-h-11 bg-[var(--xmas-gold)] text-[var(--xmas-emerald)] hover:opacity-95" : "text-primary-foreground"}
+          disabled={sending}
+        >
+          {sending ? "…" : xmas ? "JOIN FOR OFFERS" : "JOIN NOW"} <ArrowRight />
         </Button>
       </form>
     </section>

@@ -9,6 +9,7 @@ import {
 } from "@/components/product-image-slider-dialog";
 import { type Product } from "@/lib/catalog";
 import { ProductPrice } from "@/components/product-price";
+import { isChristmasPromoUiActive, promoProductBadgeLabel } from "@/lib/christmas-promo.utils";
 import { hasPromoDiscount, promoPercentOff } from "@/lib/promotions";
 import { productGalleryUrls } from "@/lib/product-images";
 import { cn } from "@/lib/utils";
@@ -104,7 +105,9 @@ export function ProductCard({
   const photoCount = productGalleryCount(product);
   return (
     <article className="group flex h-full min-w-0 flex-col">
-      <div className="relative aspect-[4/5] shrink-0 overflow-hidden bg-muted">
+      <div
+        className={`relative aspect-[4/5] shrink-0 overflow-hidden bg-muted ${isChristmasPromoUiActive() ? "xmas-product-image" : ""}`}
+      >
         <Link
           to="/products/$slug"
           params={{ slug: product.slug }}
@@ -114,9 +117,19 @@ export function ProductCard({
           <ProductCardHoverGallery product={product} priority={priority} />
         </Link>
         {(product.badge || hasPromoDiscount(product)) && (
-          <span className="absolute left-3 top-3 bg-primary px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-primary-foreground">
+          <span
+            className={
+              hasPromoDiscount(product) && isChristmasPromoUiActive() && !product.badge
+                ? "xmas-promo-ribbon absolute left-0 top-3 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em]"
+                : "absolute left-3 top-3 bg-primary px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-primary-foreground"
+            }
+          >
             {product.badge ??
-              (hasPromoDiscount(product) ? `FLAT ${promoPercentOff(product)}% OFF` : null)}
+              (hasPromoDiscount(product)
+                ? isChristmasPromoUiActive()
+                  ? promoProductBadgeLabel(promoPercentOff(product))
+                  : `FLAT ${promoPercentOff(product)}% OFF`
+                : null)}
           </span>
         )}
         <Button

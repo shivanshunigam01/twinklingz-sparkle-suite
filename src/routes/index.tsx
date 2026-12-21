@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CinematicHero } from "@/components/home/cinematic-hero";
+import { ChristmasCampaignSection } from "@/components/christmas/christmas-campaign-section";
+import { XmasSectionDivider } from "@/components/christmas/xmas-section-divider";
 import {
   BestsellersSection,
   BrandStorySection,
@@ -18,7 +20,8 @@ export const Route = createFileRoute("/")({
       { title: "Twinklingz by Priya Kaur | Premium Fashion Jewellery" },
       {
         name: "description",
-        content: "Discover elegant, contemporary fashion jewellery curated for every moment by Twinklingz.",
+        content:
+          "Discover elegant, contemporary fashion jewellery curated for every moment by Twinklingz.",
       },
       { property: "og:title", content: "Twinklingz by Priya Kaur" },
       { property: "og:description", content: "Because every sparkle tells a story." },
@@ -33,6 +36,8 @@ function HomePage() {
   return (
     <main>
       <CinematicHero />
+      <ChristmasCampaignSection />
+      <XmasSectionDivider />
       <CategorySection />
       <NewArrivalsSection />
       <CampaignSection />

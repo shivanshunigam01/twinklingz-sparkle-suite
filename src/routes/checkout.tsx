@@ -25,6 +25,7 @@ import {
   savedShippingToForm,
 } from "@/lib/customer-auth";
 import { CheckoutAuthDialog } from "@/components/checkout/checkout-auth-dialog";
+import { ChristmasCartPromoLine } from "@/components/christmas/christmas-cart-promo-line";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -811,7 +812,8 @@ function Page() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 space-y-2 border-t border-border pt-5 text-sm">
+          <ChristmasCartPromoLine className="mt-5" />
+          <div className="mt-4 space-y-2 border-t border-border pt-5 text-sm">
             <div className="flex justify-between text-muted-foreground">
               <span>Subtotal</span>
               <span>{formatPrice(subtotal)}</span>

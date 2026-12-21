@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch, type PublicSiteSettings } from "@/lib/api";
 import { ANNOUNCEMENT_BAR, BRAND, RETURN_REFUND_POLICY, SOCIAL, STORY_COPY } from "@/lib/cms-settings";
+import { CHRISTMAS_PROMO_CONFIG } from "@/lib/christmas-promo.config";
 
 const fallback: PublicSiteSettings = {
   brandName: BRAND.name,
@@ -25,7 +26,7 @@ const fallback: PublicSiteSettings = {
   offerBannerImageMobile: "",
   heroVideoDesktop: "",
   heroVideoMobile: "",
-  siteDiscountPercent: 0,
+  siteDiscountPercent: CHRISTMAS_PROMO_CONFIG.discountPercent,
 };
 
 export async function fetchPublicSiteSettings(): Promise<PublicSiteSettings> {

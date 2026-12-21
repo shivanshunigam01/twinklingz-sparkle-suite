@@ -17,6 +17,9 @@ import { StoreProvider } from "@/components/store-provider";
 import { CustomerAuthProvider } from "@/components/customer-auth-provider";
 import { fetchPublicProducts } from "@/lib/use-public-products";
 import { fetchPublicSiteSettings } from "@/lib/use-site-settings";
+import { ChristmasCampaignLayer } from "@/components/christmas-campaign-layer";
+import { ChristmasPromoPopup } from "@/components/christmas/christmas-promo-popup";
+import { ChristmasTheme } from "@/components/christmas/christmas-theme";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -151,6 +154,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <CustomerAuthProvider>
         <StoreProvider>
+          {!isAdmin && <ChristmasTheme />}
+          {!isAdmin && <ChristmasCampaignLayer />}
+          {!isAdmin && <ChristmasPromoPopup />}
           {!isAdmin && <SiteHeader />}
           <Outlet />
           {!isAdmin && <SiteFooter />}

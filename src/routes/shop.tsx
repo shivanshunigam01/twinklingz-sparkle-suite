@@ -7,11 +7,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/catalog";
 import { categoryLabelFromSlug, shopCategoryOptions } from "@/lib/product-categories";
-import {
-  sortPublicProducts,
-  type ProductSort,
-  usePublicProducts,
-} from "@/lib/use-public-products";
+import { sortPublicProducts, type ProductSort, usePublicProducts } from "@/lib/use-public-products";
 import {
   activeFilterChips,
   countProductsInBracket,
@@ -23,19 +19,28 @@ import {
   productMaterialTags,
   productOccasionTags,
   type PriceBracket,
+  type PriceBracketId,
   type ShopFilterState,
 } from "@/lib/shop-filters";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>) => ({
-    category: typeof search.category === "string" && search.category.trim() ? search.category.trim() : undefined,
+    category:
+      typeof search.category === "string" && search.category.trim()
+        ? search.category.trim()
+        : undefined,
+    price:
+      typeof search.price === "string" && search.price.trim() ? search.price.trim() : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Shop All Jewellery | Twinklingz" },
       { name: "description", content: "Shop premium fashion necklaces, earrings, and bracelets." },
       { property: "og:title", content: "Shop All Jewellery | Twinklingz" },
-      { property: "og:description", content: "Discover the complete Twinklingz jewellery collection." },
+      {
+        property: "og:description",
+        content: "Discover the complete Twinklingz jewellery collection.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -93,10 +98,14 @@ function Filters({ filters, categoryOptions, priceBrackets, products, onChange }
             <label key={b.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
               <Checkbox
                 checked={filters.priceBrackets.includes(b.id)}
-                onCheckedChange={() => onChange({ priceBrackets: toggle(filters.priceBrackets, b.id) })}
+                onCheckedChange={() =>
+                  onChange({ priceBrackets: toggle(filters.priceBrackets, b.id) })
+                }
               />
               <span className="flex-1">{b.label}</span>
-              <span className="text-xs text-muted-foreground">({countProductsInBracket(products, b)})</span>
+              <span className="text-xs text-muted-foreground">
+                ({countProductsInBracket(products, b)})
+              </span>
             </label>
           ))
         )}
@@ -156,7 +165,9 @@ function Filters({ filters, categoryOptions, priceBrackets, products, onChange }
       </FilterSection>
 
       <FilterSection title="Finish & material">
-        {MATERIAL_TAGS.filter((m) => products.some((p) => productMaterialTags(p).includes(m.id))).map((m) => (
+        {MATERIAL_TAGS.filter((m) =>
+          products.some((p) => productMaterialTags(p).includes(m.id)),
+        ).map((m) => (
           <label key={m.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
             <Checkbox
               checked={filters.materials.includes(m.id)}
@@ -165,11 +176,15 @@ function Filters({ filters, categoryOptions, priceBrackets, products, onChange }
             {m.label}
           </label>
         ))}
-        <p className="pt-1 text-xs text-muted-foreground">Matched from product titles when listed.</p>
+        <p className="pt-1 text-xs text-muted-foreground">
+          Matched from product titles when listed.
+        </p>
       </FilterSection>
 
       <FilterSection title="Occasion">
-        {OCCASION_TAGS.filter((o) => products.some((p) => productOccasionTags(p).includes(o.id))).map((o) => (
+        {OCCASION_TAGS.filter((o) =>
+          products.some((p) => productOccasionTags(p).includes(o.id)),
+        ).map((o) => (
           <label key={o.id} className="flex cursor-pointer items-center gap-2.5 text-sm">
             <Checkbox
               checked={filters.occasions.includes(o.id)}
@@ -184,7 +199,7 @@ function Filters({ filters, categoryOptions, priceBrackets, products, onChange }
 }
 
 function ShopPage() {
-  const { category: categorySlug } = Route.useSearch();
+  const { category: categorySlug, price: priceSlug } = Route.useSearch();
   const [sort, setSort] = useState<ProductSort>("featured");
   const [filters, setFilters] = useState<ShopFilterState>(() => emptyShopFilters());
   const { data: products = [], isFetching, isLoading } = usePublicProducts();
@@ -205,6 +220,25 @@ function ShopPage() {
       return { ...prev, categories: [label] };
     });
   }, [categorySlug, products]);
+
+  useEffect(() => {
+    if (!priceSlug) return;
+    const id = priceSlug as PriceBracketId;
+    if (
+      id !== "under-500" &&
+      id !== "500-999" &&
+      id !== "1000-1999" &&
+      id !== "2000-2999" &&
+      id !== "3000-plus"
+    ) {
+      return;
+    }
+    setFilters((prev) => {
+      if (prev.priceBrackets.includes(id)) return prev;
+      return { ...prev, priceBrackets: [id] };
+    });
+  }, [priceSlug]);
+
   const filtered = useMemo(() => filterShopProducts(products, filters), [products, filters]);
   const sorted = useMemo(() => sortPublicProducts(filtered, sort), [filtered, sort]);
   const chips = useMemo(() => activeFilterChips(filters, patchFilters), [filters, patchFilters]);
@@ -239,7 +273,12 @@ function ShopPage() {
                   products={products}
                   onChange={patchFilters}
                 />
-                <Button className="mt-6 w-full" variant="outline" type="button" onClick={() => setFilters(emptyShopFilters())}>
+                <Button
+                  className="mt-6 w-full"
+                  variant="outline"
+                  type="button"
+                  onClick={() => setFilters(emptyShopFilters())}
+                >
                   Clear all filters
                 </Button>
               </SheetContent>
@@ -272,7 +311,12 @@ function ShopPage() {
                 <X className="size-3" aria-hidden />
               </button>
             ))}
-            <Button variant="link" className="text-xs" type="button" onClick={() => setFilters(emptyShopFilters())}>
+            <Button
+              variant="link"
+              className="text-xs"
+              type="button"
+              onClick={() => setFilters(emptyShopFilters())}
+            >
               Clear all
             </Button>
           </div>
@@ -304,24 +348,33 @@ function ShopPage() {
           </aside>
           <div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3">
-              {isLoading && products.length === 0
-                ? Array.from({ length: 9 }).map((_, i) => (
-                    <div key={`sk-${i}`} className="aspect-[4/5] animate-pulse bg-muted" />
-                  ))
-                : sorted.length > 0
-                  ? sorted.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 6} />)
-                  : (
-                    <div className="col-span-full py-16 text-center">
-                      <p className="font-display text-2xl">No pieces match</p>
-                      <p className="mt-2 text-sm text-muted-foreground">Try clearing a filter or browsing all styles.</p>
-                      <Button className="mt-6" variant="outline" type="button" onClick={() => setFilters(emptyShopFilters())}>
-                        Show all products
-                      </Button>
-                    </div>
-                  )}
+              {isLoading && products.length === 0 ? (
+                Array.from({ length: 9 }).map((_, i) => (
+                  <div key={`sk-${i}`} className="aspect-[4/5] animate-pulse bg-muted" />
+                ))
+              ) : sorted.length > 0 ? (
+                sorted.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 6} />)
+              ) : (
+                <div className="col-span-full py-16 text-center">
+                  <p className="font-display text-2xl">No pieces match</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Try clearing a filter or browsing all styles.
+                  </p>
+                  <Button
+                    className="mt-6"
+                    variant="outline"
+                    type="button"
+                    onClick={() => setFilters(emptyShopFilters())}
+                  >
+                    Show all products
+                  </Button>
+                </div>
+              )}
             </div>
             {isFetching && products.length > 0 && (
-              <p className="mt-4 text-center text-xs text-muted-foreground">Refreshing catalogue…</p>
+              <p className="mt-4 text-center text-xs text-muted-foreground">
+                Refreshing catalogue…
+              </p>
             )}
           </div>
         </div>

@@ -90,6 +90,12 @@
   --ring: oklch(0.69 0.075 30);
   --champagne: #e7c6a8;
   --blush: #f7ece8;
+  --xmas-emerald: #0b3d2e;
+  --xmas-burgundy: #5a1428;
+  --xmas-red: #b3202a;
+  --xmas-gold: #d4af37;
+  --xmas-cream: #fff8e7;
+  --xmas-gold-foil: linear-gradient(135deg, #b8912f, #f5e199, #d4af37, #8c6b1f);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -167,8 +173,93 @@
   .no-scrollbar { scrollbar-width: none; }
   .mobile-nav-link { display: flex; height: 4rem; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; font-size: .5625rem; font-weight: 600; }
   .mobile-nav-link svg { width: 1.25rem; height: 1.25rem; }
+  .christmas-announcement-bar { background: var(--xmas-emerald); }
+  html:not([data-xmas="on"]) .xmas-only { display: none !important; }
+  html[data-xmas="on"] .christmas-announcement-bar {
+    background: linear-gradient(90deg, var(--xmas-emerald), #145a45 45%, var(--xmas-emerald) 100%);
+    background-size: 200% 100%;
+    animation: christmas-shimmer 14s ease-in-out infinite;
+  }
+  .xmas-campaign-section {
+    background: linear-gradient(145deg, var(--xmas-emerald) 0%, #062821 55%, var(--xmas-burgundy) 100%);
+  }
+  .xmas-campaign-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath fill='%23D4AF37' d='M40 4l4 12h12l-10 8 4 12-10-7-10 7 4-12-10-8h12z'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .xmas-foil-badge {
+    background: var(--xmas-gold-foil);
+    color: var(--xmas-emerald);
+    border-radius: 9999px;
+    box-shadow: 0 0 28px color-mix(in oklch, var(--xmas-gold) 45%, transparent);
+  }
+  .xmas-hero-warm-overlay {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--xmas-burgundy) 25%, transparent),
+      color-mix(in oklch, var(--xmas-emerald) 35%, transparent) 55%,
+      color-mix(in oklch, #000 40%, transparent)
+    );
+  }
+  .xmas-hero-bokeh {
+    background-image:
+      radial-gradient(circle at 20% 30%, color-mix(in oklch, var(--xmas-gold) 35%, transparent) 0, transparent 45%),
+      radial-gradient(circle at 78% 22%, color-mix(in oklch, var(--xmas-gold) 25%, transparent) 0, transparent 40%),
+      radial-gradient(circle at 50% 70%, color-mix(in oklch, var(--xmas-cream) 12%, transparent) 0, transparent 50%);
+  }
+  .xmas-promo-ribbon {
+    background: linear-gradient(135deg, var(--xmas-burgundy), var(--xmas-emerald));
+    color: var(--xmas-gold);
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+  .xmas-gift-ribbon {
+    background: linear-gradient(135deg, transparent 50%, var(--xmas-gold) 50%);
+    opacity: 0.75;
+  }
+  html[data-xmas="on"] .xmas-product-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(circle at 70% 20%, color-mix(in oklch, var(--xmas-gold) 45%, transparent), transparent 42%);
+  }
+  html[data-xmas="on"] .group:hover .xmas-product-image::after { opacity: 1; }
+  .xmas-newsletter {
+    background: linear-gradient(160deg, var(--xmas-burgundy), var(--xmas-emerald) 70%);
+  }
+  .xmas-fairy-bulb { animation: xmas-twinkle 2.2s ease-in-out infinite; }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes christmas-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .christmas-snow { display: none !important; }
+  html[data-xmas="on"] .christmas-announcement-bar { animation: none; }
+  .xmas-fairy-bulb { animation: none !important; opacity: 0.7; }
+  .motion-safe\:animate-xmas-float { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe\:animate-xmas-float { animation: xmas-float 5s ease-in-out infinite; }
 }

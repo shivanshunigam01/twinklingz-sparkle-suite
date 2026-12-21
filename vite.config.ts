@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // Skip Rolldown dep pre-bundling in dev — reduces RAM spikes on low-memory machines.
+    optimizeDeps: { noDiscovery: true, include: [] },
+  },
 });

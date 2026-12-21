@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/catalog";
+import { CHRISTMAS_PROMO_CONFIG } from "@/lib/christmas-promo.config";
 
 export type SiteSale = {
   active: boolean;
@@ -15,16 +16,15 @@ export function siteSaleFromPercent(percentOff: number): SiteSale {
     active: pct > 0,
     percentOff: pct,
     code: pct > 0 ? `SITE${pct}` : "",
-    label: pct > 0 ? `${pct}% Off Sitewide` : "",
-    shortLabel: pct > 0 ? `FLAT ${pct}% OFF` : "",
+    label: pct > 0 ? CHRISTMAS_PROMO_CONFIG.promoOfferLine : "",
+    shortLabel: pct > 0 ? CHRISTMAS_PROMO_CONFIG.promoOfferLine : "",
   };
 }
 
 /** Fallback when settings have not loaded yet (API is source of truth for prices). */
 export const SITE_SALE = siteSaleFromPercent(0);
 
-export const SITE_ANNOUNCEMENT_BAR =
-  "✦ Free Shipping on Selected Orders | Secure Online Payments ✦";
+export const SITE_ANNOUNCEMENT_BAR = CHRISTMAS_PROMO_CONFIG.announcementText;
 
 /** Apply sitewide promo for static catalog fallback. Skip if API already set mrp > price. */
 export function applySitePricing(product: Product, percentOff = 0): Product {
